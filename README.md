@@ -94,3 +94,8 @@ npm run lint
 npm test
 npm run build
 ```
+
+
+## Subscriber growth
+
+See [docs/subscriber-growth-playbook.md](docs/subscriber-growth-playbook.md) for tips on turning Shorts and TikTok viewers into subscribers, the myths and don'ts list, and a pre-publish checklist. The short-form content prompt in `lib/content/generation.ts` follows it: one soft "what's next" line after the payoff, no subscribe ask at the start, a series or progress number, and 3-5 topic hashtags.
