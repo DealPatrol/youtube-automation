@@ -212,9 +212,9 @@ export function buildContentPrompt(input: {
   const { topic, description, tone, plan } = input
   const platformGuidance =
     plan.platform === 'tiktok' || plan.platform === 'instagram'
-      ? `Create native vertical short-form storytelling: earn attention in the first 1.5 seconds, use a pattern interrupt every 5-8 seconds, keep on-screen text brief and mobile-safe, and end with a natural loop or specific engagement question.`
+      ? `Create native vertical short-form storytelling: earn attention in the first 1.5 seconds, use a pattern interrupt every 5-8 seconds, keep on-screen text brief and mobile-safe, and end with a natural loop or specific engagement question. Subscriber growth: never open with a subscribe or follow ask. After the payoff, end with one short, soft line that names exactly what comes next and when (for example, 'Part 2 drops Friday, subscribe to catch it'). If the video belongs to a series or numbered run, show its place, such as 'Part 2 of 4' or 'Day 7/30'. Never use gated asks like 'comment to get'.`
       : plan.shortForm
-        ? `Create a high-retention vertical YouTube Short: open with the payoff or tension immediately, avoid introductions, deliver one clear promise, and end with a concise CTA or loop.`
+        ? `Create a high-retention vertical YouTube Short: open with the payoff or tension immediately, avoid introductions, deliver one clear promise, and end with a concise CTA or loop. Subscriber growth: never open with a subscribe or follow ask. After the payoff, end with one short, soft line that names exactly what comes next and when (for example, 'Part 2 drops Friday, subscribe to catch it'). If the video belongs to a series or numbered run, show its place, such as 'Part 2 of 4' or 'Day 7/30'. Never use gated asks like 'comment to get'.`
         : `Create a high-retention YouTube story: open with a specific curiosity gap, establish stakes quickly, vary pacing, use concrete examples, add open loops between sections, and deliver the promised payoff before a concise CTA.`
 
   const system = `You are a senior ${plan.platform} producer, factual script editor, and visual director.
@@ -233,7 +233,8 @@ Production rules:
 - SEO must be platform-specific and readable, not keyword stuffing.
 - CapCut steps must reference this project's actual scenes, pacing, captions, sound design, and ${plan.vertical ? '9:16' : '16:9'} export.
 - Thumbnail text must be 2-4 words. Color palette values must be valid CSS hex colors.
-- Never promise virality or guaranteed results.`
+- Never promise virality or guaranteed results.
+- For short-form: use 3-5 specific topic hashtags and never use #fyp, #foryou or #viral as filler. End the description with a real question to the viewer. Mark AI-made videos as altered or synthetic content. See docs/subscriber-growth-playbook.md.`
 
   const user = `Create a ${plan.totalSeconds}-second ${plan.platform} production package about:
 "${topic.trim()}"
